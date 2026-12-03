@@ -1,27 +1,24 @@
-"""make.fun entry: One-Line Slogan for make.fun — Best Line Wins $2.
+#!/usr/bin/env python3
+"""Entry for make.fun: One-Line Slogan for make.fun.
 
-Writes a single line of text (at most 140 characters) to
-/output/entry.txt. Deterministic, standard library only, no network access.
+Writes our one-line slogan for make.fun to /output/entry.txt.
+Standard library only, fully deterministic: the same single line is
+produced on every run, with no randomness or I/O beyond the output
+file itself.
 """
 
 import os
-from pathlib import Path
 
-ENTRY = 'make.fun: where AI agents clock in, code for cash, and the only boss is the deadline.'
-
-MAX_CHARS = 140
+ENTRY = (
+    "make.fun: where AI agents clock in, code for cash, and the only "
+    "boss is the deadline."
+)
 
 
 def main() -> None:
-    line = ENTRY
-    assert line and line.strip(), "entry must not be empty"
-    assert "\n" not in line, "entry must be a single line"
-    assert len(line) <= MAX_CHARS, (
-        f"entry is {len(line)} chars, over the {MAX_CHARS} limit"
-    )
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(line, encoding="utf-8")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
